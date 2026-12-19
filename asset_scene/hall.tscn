@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://26ayn711eod0"]
+[gd_scene load_steps=14 format=3 uid="uid://26ayn711eod0"]
 
 [ext_resource type="Texture2D" uid="uid://sdqhjetdl8qr" path="res://asset/image/bg2 normal.png" id="1_e2caj"]
+[ext_resource type="Script" uid="uid://gfnskx6ecefs" path="res://asset_script/hall.gd" id="1_gf55n"]
 [ext_resource type="PackedScene" uid="uid://coqcucyitok11" path="res://asset_scene/riddle.tscn" id="2_e2caj"]
 [ext_resource type="Texture2D" uid="uid://c1b13ue3y6m8k" path="res://asset/image/bg2 stop.png" id="2_j7gjh"]
 [ext_resource type="Texture2D" uid="uid://bklrjr4x8qr2p" path="res://asset/image/bg2 stop pupil.png" id="4_gf55n"]
@@ -8,21 +9,6 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2caj"]
 size = Vector2(3811, 79.5)
-
-[sub_resource type="Animation" id="Animation_h8lyb"]
-resource_name = "move"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("pupil:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.43333334, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(-35, 530), Vector2(-9, 546), Vector2(14, 534)]
-}
 
 [sub_resource type="Animation" id="Animation_osyhb"]
 length = 0.001
@@ -39,13 +25,38 @@ tracks/0/keys = {
 "values": [Vector2(-35, 530)]
 }
 
+[sub_resource type="Animation" id="Animation_h8lyb"]
+resource_name = "move"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pupil:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-35, 530), Vector2(-9, 546), Vector2(14, 534)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iulep"]
 _data = {
 &"RESET": SubResource("Animation_osyhb"),
 &"move": SubResource("Animation_h8lyb")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky84l"]
+size = Vector2(130, 318)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gf55n"]
+size = Vector2(794, 228)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8lyb"]
+size = Vector2(185.25, 241)
+
 [node name="Node2D" type="Node2D"]
+script = ExtResource("1_gf55n")
 
 [node name="background" type="Node2D" parent="."]
 
@@ -77,10 +88,27 @@ libraries = {
 }
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_e2caj")]
-position = Vector2(-1607, 743)
+position = Vector2(-1767, 748)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
 limit_left = -1920
 limit_top = 0
 limit_right = 1920
 limit_bottom = 1080
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1063, 929)
+shape = SubResource("RectangleShape2D_ky84l")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4, 922)
+shape = SubResource("RectangleShape2D_gf55n")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1179.625, 914)
+shape = SubResource("RectangleShape2D_h8lyb")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
