@@ -1,0 +1,85 @@
+[gd_scene load_steps=5 format=3 uid="uid://c87ha86sydunp"]
+
+[ext_resource type="Script" uid="uid://ct3sylt6n62cl" path="res://asset_scene/ui.gd" id="1_doxsi"]
+[ext_resource type="Texture2D" uid="uid://dpl26eijwtadw" path="res://asset/image/ui.png" id="1_yulte"]
+[ext_resource type="Texture2D" uid="uid://upvo45b06d21" path="res://asset/image/ui copy.png" id="3_rarsh"]
+[ext_resource type="Texture2D" uid="uid://1cqwfref5o3d" path="res://asset/image/ui-2.png" id="4_t1rhl"]
+
+[node name="Control" type="Control"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_doxsi")
+
+[node name="panel" type="Sprite2D" parent="."]
+position = Vector2(320, 110)
+texture = ExtResource("1_yulte")
+hframes = 3
+vframes = 5
+
+[node name="heart1" type="Sprite2D" parent="."]
+position = Vector2(120, 148)
+texture = ExtResource("1_yulte")
+hframes = 8
+vframes = 9
+frame = 16
+
+[node name="heart2" type="Sprite2D" parent="."]
+position = Vector2(213, 148)
+texture = ExtResource("1_yulte")
+hframes = 8
+vframes = 9
+frame = 16
+
+[node name="heart3" type="Sprite2D" parent="."]
+position = Vector2(312, 148)
+texture = ExtResource("1_yulte")
+hframes = 8
+vframes = 9
+frame = 16
+
+[node name="gray3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(360, 148)
+texture = ExtResource("1_yulte")
+hframes = 8
+vframes = 9
+frame = 17
+
+[node name="gray2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(262, 148)
+texture = ExtResource("1_yulte")
+hframes = 8
+vframes = 9
+frame = 17
+
+[node name="gray1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(170, 148)
+texture = ExtResource("1_yulte")
+hframes = 8
+vframes = 9
+frame = 17
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1436.0
+offset_top = 106.0
+offset_right = 1557.0
+offset_bottom = 222.0
+texture_normal = ExtResource("3_rarsh")
+
+[node name="TextureButton2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1641.0
+offset_top = 106.0
+offset_right = 1760.0
+offset_bottom = 230.0
+texture_normal = ExtResource("4_t1rhl")

@@ -1,0 +1,262 @@
+[gd_scene load_steps=20 format=3 uid="uid://coqcucyitok11"]
+
+[ext_resource type="Script" uid="uid://qmw03xmoulwi" path="res://asset_script/riddle.gd" id="1_8wt0n"]
+[ext_resource type="Texture2D" uid="uid://btr2s31o11ko8" path="res://asset/image/sprite.png" id="2_8wt0n"]
+[ext_resource type="Shader" uid="uid://byjkksdnyqqto" path="res://asset_scene/riddle.gdshader" id="2_imj4j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5cs3"]
+shader = ExtResource("2_imj4j")
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd5np"]
+atlas = ExtResource("2_8wt0n")
+region = Rect2(1344, 0, 189, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wt0n"]
+atlas = ExtResource("2_8wt0n")
+region = Rect2(1346, 540, 191, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rte5l"]
+atlas = ExtResource("2_8wt0n")
+region = Rect2(1537, 540, 191, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_de7dm"]
+atlas = ExtResource("2_8wt0n")
+region = Rect2(960, 540, 320, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imj4j"]
+atlas = ExtResource("2_8wt0n")
+region = Rect2(480, 540, 240, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5cs3"]
+atlas = ExtResource("2_8wt0n")
+region = Rect2(720, 540, 240, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rte5l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd5np")
+}],
+"loop": true,
+"name": &"duck",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wt0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rte5l")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_de7dm")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_imj4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5cs3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c5cs3"]
+radius = 64.0
+height = 416.0
+
+[sub_resource type="Animation" id="Animation_imj4j"]
+resource_name = "attack"
+
+[sub_resource type="Animation" id="Animation_c5cs3"]
+resource_name = "idle_attack"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["idle"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_rte5l"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["duck"]
+}
+
+[sub_resource type="Animation" id="Animation_de7dm"]
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["idle"]
+}
+
+[sub_resource type="Animation" id="Animation_fd5np"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["jump"]
+}
+
+[sub_resource type="Animation" id="Animation_8wt0n"]
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["walk"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_imj4j"]
+_data = {
+&"attack": SubResource("Animation_imj4j"),
+&"duck": SubResource("Animation_rte5l"),
+&"idle": SubResource("Animation_de7dm"),
+&"idle_attack": SubResource("Animation_c5cs3"),
+&"jump": SubResource("Animation_fd5np"),
+&"walk": SubResource("Animation_8wt0n")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_8wt0n")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_c5cs3")
+position = Vector2(62, 67)
+sprite_frames = SubResource("SpriteFrames_rte5l")
+animation = &"duck"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(60, 63)
+shape = SubResource("CapsuleShape2D_c5cs3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_imj4j")
+}

@@ -1,0 +1,240 @@
+[gd_scene load_steps=17 format=3 uid="uid://bhi77f2v0vlut"]
+
+[ext_resource type="Script" uid="uid://0fse467rtbmm" path="res://asset_script/room.gd" id="1_aloq5"]
+[ext_resource type="Texture2D" uid="uid://8x2ykjoackmv" path="res://asset/image/bg 1.png" id="1_h7y3i"]
+[ext_resource type="PackedScene" uid="uid://coqcucyitok11" path="res://asset_scene/riddle.tscn" id="2_peale"]
+[ext_resource type="Texture2D" uid="uid://b2guxrfdq6yuq" path="res://asset/image/books.png" id="3_peale"]
+[ext_resource type="PackedScene" uid="uid://c87ha86sydunp" path="res://asset_scene/ui.tscn" id="5_tryrv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aloq5"]
+size = Vector2(3811, 79.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aloq5"]
+radius = 87.0
+height = 260.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1pcqo"]
+radius = 48.0
+height = 136.00012
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_peale"]
+radius = 40.99994
+height = 240.00012
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tryrv"]
+radius = 98.0
+height = 294.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4op3g"]
+radius = 110.0
+height = 286.0
+
+[sub_resource type="Animation" id="Animation_tryrv"]
+resource_name = "fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterBody2D/CanvasLayer/Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fade in out:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.009604635, 0.009604635, 0.009604634, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1pcqo"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fade in out:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterBody2D/CanvasLayer/Control:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4op3g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fade in out:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterBody2D/CanvasLayer/Control:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.009604635, 0.009604635, 0.009604634, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_phiah"]
+_data = {
+&"RESET": SubResource("Animation_4op3g"),
+&"fade_in": SubResource("Animation_tryrv"),
+&"fade_out": SubResource("Animation_1pcqo")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tryrv"]
+size = Vector2(250, 489)
+
+[node name="Node2D" type="Node2D"]
+modulate = Color(0.009604635, 0.009604635, 0.009604634, 1)
+script = ExtResource("1_aloq5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 540)
+texture = ExtResource("1_h7y3i")
+
+[node name="Area2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(22, 1072.75)
+shape = SubResource("RectangleShape2D_aloq5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-101, 989)
+shape = SubResource("CapsuleShape2D_aloq5")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(903, 975)
+shape = SubResource("CapsuleShape2D_aloq5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-980, 1014)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1pcqo")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_peale")]
+position = Vector2(-1585, 760)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D"]
+
+[node name="Control" parent="CharacterBody2D/CanvasLayer" instance=ExtResource("5_tryrv")]
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+limit_left = -1920
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1080
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(-133, 573)
+texture = ExtResource("3_peale")
+hframes = 8
+frame = 2
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(-911, 573)
+texture = ExtResource("3_peale")
+hframes = 8
+frame = 3
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(854, 560)
+texture = ExtResource("3_peale")
+hframes = 8
+frame = 4
+
+[node name="StaticBody2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-972, 1016)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_peale")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-98, 996)
+shape = SubResource("CapsuleShape2D_tryrv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(897, 971)
+shape = SubResource("CapsuleShape2D_4op3g")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_phiah")
+}
+
+[node name="fade in out" type="Sprite2D" parent="."]
+position = Vector2(0, 540)
+texture = ExtResource("1_h7y3i")
+
+[node name="Area2D2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(1846, 814.5)
+shape = SubResource("RectangleShape2D_tryrv")
+
+[connection signal="area_entered" from="StaticBody2D" to="." method="_on_static_body_2d_area_entered"]
+[connection signal="body_entered" from="StaticBody2D" to="." method="_on_static_body_2d_body_entered"]
+[connection signal="body_exited" from="StaticBody2D" to="." method="_on_static_body_2d_body_exited"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
