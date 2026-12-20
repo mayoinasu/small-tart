@@ -34,7 +34,13 @@ func _on_timer_timeout() -> void:
 	$background/AnimationPlayer.play("move")
 	if not inside:
 		$CharacterBody2D.move = false
+		$CharacterBody2D/CanvasLayer/Control.decrease()
 		await $background/AnimationPlayer.animation_finished
-		get_tree().change_scene_to_file("res://asset_scene/hall.tscn")
+		if $CharacterBody2D/CanvasLayer/Control.health == 1:
+			get_tree().change_scene_to_file("res://asset_scene/room.tscn")
+		else:
+			$CharacterBody2D.move = true
+			$Timer.wait_time = 7
+			$CharacterBody2D.position = Vector2(-1767.0,748.0)
 	
 	$Timer.wait_time = wait -1

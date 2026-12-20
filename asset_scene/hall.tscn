@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://26ayn711eod0"]
+[gd_scene load_steps=16 format=3 uid="uid://26ayn711eod0"]
 
 [ext_resource type="Texture2D" uid="uid://sdqhjetdl8qr" path="res://asset/image/bg2 normal.png" id="1_e2caj"]
 [ext_resource type="Script" uid="uid://gfnskx6ecefs" path="res://asset_script/hall.gd" id="1_gf55n"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bklrjr4x8qr2p" path="res://asset/image/bg2 stop pupil.png" id="4_gf55n"]
 [ext_resource type="Texture2D" uid="uid://cnjdelu86awr1" path="res://asset/image/bg2 funitur.png" id="4_ky84l"]
 [ext_resource type="AudioStream" uid="uid://cks86vdjqs3no" path="res://asset/audio/stop.WAV" id="7_h8lyb"]
+[ext_resource type="PackedScene" uid="uid://c87ha86sydunp" path="res://asset_scene/ui.tscn" id="7_osyhb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2caj"]
 size = Vector2(3811, 79.5)
@@ -208,6 +209,10 @@ limit_left = -1920
 limit_top = 0
 limit_right = 1920
 limit_bottom = 1080
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D"]
+
+[node name="Control" parent="CharacterBody2D/CanvasLayer" instance=ExtResource("7_osyhb")]
 
 [node name="Area2D" type="Area2D" parent="."]
 

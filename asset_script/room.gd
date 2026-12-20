@@ -17,7 +17,7 @@ func _on_static_body_2d_body_entered(body: CharacterBody2D) -> void:
 	print("kena")
 	$CharacterBody2D/CanvasLayer/Control.decrease()
 	
-	if $CharacterBody2D/CanvasLayer/Control.health == 0:
+	if GlobalScript.health == 0:
 		await get_tree().create_timer(1).timeout
 		fade_out()
 		get_tree().change_scene_to_file("res://asset_scene/room.tscn")
