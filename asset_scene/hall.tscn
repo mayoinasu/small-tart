@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://26ayn711eod0"]
+[gd_scene load_steps=15 format=3 uid="uid://26ayn711eod0"]
 
 [ext_resource type="Texture2D" uid="uid://sdqhjetdl8qr" path="res://asset/image/bg2 normal.png" id="1_e2caj"]
 [ext_resource type="Script" uid="uid://gfnskx6ecefs" path="res://asset_script/hall.gd" id="1_gf55n"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c1b13ue3y6m8k" path="res://asset/image/bg2 stop.png" id="2_j7gjh"]
 [ext_resource type="Texture2D" uid="uid://bklrjr4x8qr2p" path="res://asset/image/bg2 stop pupil.png" id="4_gf55n"]
 [ext_resource type="Texture2D" uid="uid://cnjdelu86awr1" path="res://asset/image/bg2 funitur.png" id="4_ky84l"]
+[ext_resource type="AudioStream" uid="uid://cks86vdjqs3no" path="res://asset/audio/stop.WAV" id="7_h8lyb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2caj"]
 size = Vector2(3811, 79.5)
@@ -15,7 +16,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("pupil:position")
+tracks/0/path = NodePath("pupil/pupil 1:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,20 +25,117 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(-35, 530)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pupil/pupil2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1277, 617)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pupil/Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1156, 638)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pupil/Sprite2D2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1653, 598)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("normal:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_h8lyb"]
 resource_name = "move"
+length = 3.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("pupil:position")
+tracks/0/path = NodePath("pupil/pupil 1:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.43333334, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.7, 1.3333334, 2.1, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-35, 530), Vector2(-9, 546), Vector2(14, 534)]
+"values": [Vector2(-35, 530), Vector2(-9, 546), Vector2(14, 534), Vector2(-51, 531), Vector2(-31, 523)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pupil/pupil2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.1333333, 2.1666667, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1277, 617), Vector2(-1265, 655), Vector2(-1311, 689), Vector2(-1372, 684), Vector2(-1301, 660)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pupil/Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.9, 2.0333333, 2.9665713),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1156, 638), Vector2(1211, 631), Vector2(1088, 644), Vector2(1159, 644)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pupil/Sprite2D2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333, 2.8500454),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1653, 598), Vector2(1556, 600)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("normal:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iulep"]
@@ -64,11 +162,26 @@ script = ExtResource("1_gf55n")
 position = Vector2(0, 540)
 texture = ExtResource("2_j7gjh")
 
-[node name="pupil" type="Sprite2D" parent="background"]
+[node name="pupil" type="Node2D" parent="background"]
+
+[node name="pupil 1" type="Sprite2D" parent="background/pupil"]
 position = Vector2(-35, 530)
 texture = ExtResource("4_gf55n")
 
+[node name="pupil2" type="Sprite2D" parent="background/pupil"]
+position = Vector2(-1277, 617)
+texture = ExtResource("4_gf55n")
+
+[node name="Sprite2D" type="Sprite2D" parent="background/pupil"]
+position = Vector2(1156, 638)
+texture = ExtResource("4_gf55n")
+
+[node name="Sprite2D2" type="Sprite2D" parent="background/pupil"]
+position = Vector2(1653, 598)
+texture = ExtResource("4_gf55n")
+
 [node name="normal" type="Sprite2D" parent="background"]
+visible = false
 position = Vector2(0, 540)
 texture = ExtResource("1_e2caj")
 
@@ -110,5 +223,12 @@ shape = SubResource("RectangleShape2D_gf55n")
 position = Vector2(1179.625, 914)
 shape = SubResource("RectangleShape2D_h8lyb")
 
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_h8lyb")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

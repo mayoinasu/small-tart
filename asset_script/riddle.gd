@@ -4,8 +4,9 @@ const SPEED = 400.0
 const JUMP_VELOCITY = -1000.0
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-var facing_right := false   # arah hadap
-var in_duck := false        # diubah oleh zona
+var facing_right := false  
+var in_duck := false    
+var move = true   
 
 func damage():
 	var mat = $Sprite2D.material
@@ -28,10 +29,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	# Sprite aslimu menghadap kiri, jadi flip_h = true saat menghadap kanan
 	$Sprite2D.flip_h = facing_right
 
-	move_and_slide()
+	if move :
+		move_and_slide()
 	update_animation()
 
 func update_animation():
