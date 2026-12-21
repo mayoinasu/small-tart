@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://d4j78mp7cbdm6"]
+[gd_scene load_steps=5 format=3 uid="uid://d4j78mp7cbdm6"]
 
+[ext_resource type="Script" uid="uid://clueglf3qprxu" path="res://asset_scene/textbox.gd" id="1_0glq0"]
 [ext_resource type="Texture2D" uid="uid://dpl26eijwtadw" path="res://asset/image/ui.png" id="1_4ft2q"]
+[ext_resource type="Texture2D" uid="uid://deskuwdvxypxa" path="res://asset/image/eksprsion 2.png" id="2_cnehe"]
+[ext_resource type="Texture2D" uid="uid://cytnyajmaccr0" path="res://asset/image/ekspressin 1.png" id="3_tluco"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -9,6 +12,35 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0glq0")
+
+[node name="expression" type="Node2D" parent="."]
+
+[node name="sad" type="Sprite2D" parent="expression"]
+visible = false
+position = Vector2(1439, 541)
+texture = ExtResource("2_cnehe")
+hframes = 2
+frame = 1
+
+[node name="happy" type="Sprite2D" parent="expression"]
+position = Vector2(1277, 542)
+texture = ExtResource("2_cnehe")
+hframes = 2
+
+[node name="caution" type="Sprite2D" parent="expression"]
+visible = false
+position = Vector2(1529, 529)
+texture = ExtResource("3_tluco")
+hframes = 2
+frame = 1
+
+[node name="normal" type="Sprite2D" parent="expression"]
+position = Vector2(1281, 534)
+texture = ExtResource("3_tluco")
+hframes = 2
+
+[node name="Timer" type="Timer" parent="."]
 
 [node name="textbox" type="Sprite2D" parent="."]
 position = Vector2(963, 897)
@@ -16,4 +48,13 @@ texture = ExtResource("1_4ft2q")
 vframes = 3
 frame = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 805.0
+offset_right = 1710.0
+offset_bottom = 941.0
+theme_override_colors/font_color = Color(0.36432657, 0.2519013, 0.16126093, 1)
+theme_override_font_sizes/font_size = 30
+text = "testing"
+autowrap_mode = 2

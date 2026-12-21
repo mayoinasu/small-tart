@@ -1,10 +1,14 @@
 extends Node2D
 
-
+var opening: Array[Dictionary] = [
+	{"text": "hey", "emotion": "happy"},
+	{"text": "i'm waiting for you", "emotion": "normal"}
+]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$AnimationPlayer.play("fade_in")
 	await $AnimationPlayer.animation_finished
+	DialogManager.start_dialog(Vector2(-1920,0), opening)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
