@@ -38,8 +38,11 @@ func display_text(text_to_display: String):
 	while label.visible_ratio < 1.0:
 		typing_time += get_process_delta_time()
 		if not get_tree().paused:
-			ratio += 0.05
+			ratio += 0.02
 			label.visible_ratio = ratio
 		await get_tree().process_frame
 		
 	finished_displaying.emit()
+
+func play_audio():
+	$AudioStreamPlayer2D.play()

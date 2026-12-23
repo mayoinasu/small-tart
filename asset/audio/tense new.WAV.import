@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dhtuqpdhl36sv"
+path="res://.godot/imported/tense new.WAV-2092365f70de1fdbe49f5ecdad69e28f.sample"
+
+[deps]
+
+source_file="res://asset/audio/tense new.WAV"
+dest_files=["res://.godot/imported/tense new.WAV-2092365f70de1fdbe49f5ecdad69e28f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

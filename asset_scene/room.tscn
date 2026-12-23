@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bhi77f2v0vlut"]
+[gd_scene load_steps=18 format=3 uid="uid://bhi77f2v0vlut"]
 
 [ext_resource type="Script" uid="uid://0fse467rtbmm" path="res://asset_script/room.gd" id="1_aloq5"]
 [ext_resource type="Texture2D" uid="uid://8x2ykjoackmv" path="res://asset/image/bg 1.png" id="1_h7y3i"]
@@ -16,6 +16,9 @@ height = 260.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1pcqo"]
 radius = 48.0
 height = 136.00012
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pcqo"]
+size = Vector2(181, 342.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_peale"]
 radius = 40.99994
@@ -173,6 +176,10 @@ position = Vector2(-980, 1014)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1pcqo")
 
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1933.5, 877.25)
+shape = SubResource("RectangleShape2D_1pcqo")
+
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_peale")]
 position = Vector2(-1585, 760)
 
@@ -234,6 +241,9 @@ texture = ExtResource("1_h7y3i")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
 position = Vector2(1846, 814.5)
 shape = SubResource("RectangleShape2D_tryrv")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+volume_db = -0.5
 
 [connection signal="area_entered" from="StaticBody2D" to="." method="_on_static_body_2d_area_entered"]
 [connection signal="body_entered" from="StaticBody2D" to="." method="_on_static_body_2d_body_entered"]

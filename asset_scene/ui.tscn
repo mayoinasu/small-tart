@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://c87ha86sydunp"]
+[gd_scene load_steps=13 format=3 uid="uid://c87ha86sydunp"]
 
 [ext_resource type="Script" uid="uid://ct3sylt6n62cl" path="res://asset_scene/ui.gd" id="1_doxsi"]
 [ext_resource type="Texture2D" uid="uid://dpl26eijwtadw" path="res://asset/image/ui.png" id="1_yulte"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://1cqwfref5o3d" path="res://asset/image/ui-2.png" id="4_t1rhl"]
 [ext_resource type="Texture2D" uid="uid://dl4ouyg52bepa" path="res://asset/image/box.png" id="5_v83sr"]
 [ext_resource type="Texture2D" uid="uid://cdbmvxs2siki" path="res://asset/image/yes.png" id="6_11w5j"]
+[ext_resource type="FontFile" uid="uid://b8ykpbp2xaicr" path="res://asset/font/Ohmanly.otf" id="6_bvvul"]
 [ext_resource type="Texture2D" uid="uid://3ln4l1yjh6q5" path="res://asset/image/no.png" id="7_triwt"]
 [ext_resource type="Texture2D" uid="uid://8x2ykjoackmv" path="res://asset/image/bg 1.png" id="8_bvvul"]
 
@@ -132,12 +133,13 @@ position = Vector2(955, 541)
 texture = ExtResource("5_v83sr")
 
 [node name="Label" type="Label" parent="Sprite2D"]
-offset_left = -181.0
-offset_top = -53.0
-offset_right = 188.0
-offset_bottom = -11.0
+offset_left = -214.0
+offset_top = -51.0
+offset_right = 216.0
+offset_bottom = -2.0
 theme_override_colors/font_color = Color(0.3647059, 0.2509804, 0.16078432, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("6_bvvul")
+theme_override_font_sizes/font_size = 35
 text = "Do you want to continue?"
 
 [node name="resume" type="TextureButton" parent="Sprite2D"]
@@ -154,12 +156,13 @@ position = Vector2(955, 541)
 texture = ExtResource("5_v83sr")
 
 [node name="Label" type="Label" parent="Sprite2D2"]
-offset_left = -188.0
+offset_left = -183.0
 offset_top = -79.0
-offset_right = 181.0
-offset_bottom = 8.0
+offset_right = 186.0
+offset_bottom = 14.0
 theme_override_colors/font_color = Color(0.3647059, 0.2509804, 0.16078432, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("6_bvvul")
+theme_override_font_sizes/font_size = 35
 text = "Do you want to restart
 the game?"
 horizontal_alignment = 1

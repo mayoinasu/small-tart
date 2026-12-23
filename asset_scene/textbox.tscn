@@ -1,9 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://d4j78mp7cbdm6"]
+[gd_scene load_steps=8 format=3 uid="uid://d4j78mp7cbdm6"]
 
 [ext_resource type="Script" uid="uid://clueglf3qprxu" path="res://asset_scene/textbox.gd" id="1_0glq0"]
 [ext_resource type="Texture2D" uid="uid://dpl26eijwtadw" path="res://asset/image/ui.png" id="1_4ft2q"]
 [ext_resource type="Texture2D" uid="uid://deskuwdvxypxa" path="res://asset/image/eksprsion 2.png" id="2_cnehe"]
 [ext_resource type="Texture2D" uid="uid://cytnyajmaccr0" path="res://asset/image/ekspressin 1.png" id="3_tluco"]
+[ext_resource type="AudioStream" uid="uid://bgkcks8e1ouwn" path="res://asset/audio/enter.mp3" id="5_08xyg"]
+[ext_resource type="FontFile" uid="uid://b8ykpbp2xaicr" path="res://asset/font/Ohmanly.otf" id="5_ikq7s"]
+[ext_resource type="AudioStream" uid="uid://ccnn3fty0t6un" path="res://asset/audio/talk.mp3" id="7_fu6fe"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -55,6 +58,13 @@ offset_top = 805.0
 offset_right = 1710.0
 offset_bottom = 941.0
 theme_override_colors/font_color = Color(0.36432657, 0.2519013, 0.16126093, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("5_ikq7s")
+theme_override_font_sizes/font_size = 45
 text = "testing"
 autowrap_mode = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_08xyg")
+
+[node name="talk" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_fu6fe")

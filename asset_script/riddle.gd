@@ -19,9 +19,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 
 	if Input.is_action_just_pressed("space") and is_on_floor():
+		if move:
+			$AudioStreamPlayer2D.play()
 		velocity.y = JUMP_VELOCITY
 
 	var direction := Input.get_axis("ui_left", "ui_right")
+	
 	if direction:
 		var speed = SPEED if is_on_floor() else 550.0
 		velocity.x = direction * speed
@@ -33,14 +36,23 @@ func _physics_process(delta: float) -> void:
 
 	if move :
 		move_and_slide()
+		update_footsteps(delta)
 	update_animation()
 
 func update_animation():
 	var anim := "idle"
-	if not is_on_floor():
-		anim = "jump"
-	elif in_duck and velocity.x == 0:
-		anim = "duck"
-	elif velocity.x != 0:
-		anim = "walk"
+	if move:
+		if not is_on_floor():
+			anim = "jump"
+		elif in_duck and velocity.x == 0:
+			anim = "duck"
+		elif velocity.x != 0:
+			anim = "walk"
 	$AnimationPlayer.play(anim)
+
+func update_footsteps(_delta: float):
+	var walk = move and is_on_floor() and velocity.x != 0
+	if walk and not $walk.playing:
+		$walk.play()
+	elif not walk and $walk.playing:
+		$walk.stop()

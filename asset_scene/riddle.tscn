@@ -1,8 +1,10 @@
-[gd_scene load_steps=20 format=3 uid="uid://coqcucyitok11"]
+[gd_scene load_steps=23 format=3 uid="uid://coqcucyitok11"]
 
 [ext_resource type="Script" uid="uid://qmw03xmoulwi" path="res://asset_script/riddle.gd" id="1_8wt0n"]
 [ext_resource type="Texture2D" uid="uid://btr2s31o11ko8" path="res://asset/image/sprite.png" id="2_8wt0n"]
 [ext_resource type="Shader" uid="uid://byjkksdnyqqto" path="res://asset_scene/riddle.gdshader" id="2_imj4j"]
+[ext_resource type="AudioStream" uid="uid://i2avldqh1mi2" path="res://asset/audio/jump.mp3" id="4_c5cs3"]
+[ext_resource type="AudioStream" uid="uid://u7qbcnau8q4i" path="res://asset/audio/step-cut.WAV" id="5_rte5l"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c5cs3"]
 shader = ExtResource("2_imj4j")
@@ -233,8 +235,12 @@ tracks/1/keys = {
 "values": ["walk"]
 }
 
+[sub_resource type="Animation" id="Animation_7k4oa"]
+length = 0.001
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_imj4j"]
 _data = {
+&"RESET": SubResource("Animation_7k4oa"),
 &"attack": SubResource("Animation_imj4j"),
 &"duck": SubResource("Animation_rte5l"),
 &"idle": SubResource("Animation_de7dm"),
@@ -250,7 +256,7 @@ script = ExtResource("1_8wt0n")
 material = SubResource("ShaderMaterial_c5cs3")
 position = Vector2(62, 67)
 sprite_frames = SubResource("SpriteFrames_rte5l")
-animation = &"duck"
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(60, 63)
@@ -260,3 +266,9 @@ shape = SubResource("CapsuleShape2D_c5cs3")
 libraries = {
 &"": SubResource("AnimationLibrary_imj4j")
 }
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_c5cs3")
+
+[node name="walk" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_rte5l")

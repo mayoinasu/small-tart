@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://26ayn711eod0"]
+[gd_scene load_steps=22 format=3 uid="uid://26ayn711eod0"]
 
 [ext_resource type="Texture2D" uid="uid://sdqhjetdl8qr" path="res://asset/image/bg2 normal.png" id="1_e2caj"]
 [ext_resource type="Script" uid="uid://gfnskx6ecefs" path="res://asset_script/hall.gd" id="1_gf55n"]
@@ -6,11 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://c1b13ue3y6m8k" path="res://asset/image/bg2 stop.png" id="2_j7gjh"]
 [ext_resource type="Texture2D" uid="uid://bklrjr4x8qr2p" path="res://asset/image/bg2 stop pupil.png" id="4_gf55n"]
 [ext_resource type="Texture2D" uid="uid://cnjdelu86awr1" path="res://asset/image/bg2 funitur.png" id="4_ky84l"]
-[ext_resource type="AudioStream" uid="uid://cks86vdjqs3no" path="res://asset/audio/stop.WAV" id="7_h8lyb"]
 [ext_resource type="PackedScene" uid="uid://c87ha86sydunp" path="res://asset_scene/ui.tscn" id="7_osyhb"]
+[ext_resource type="AudioStream" uid="uid://dhtuqpdhl36sv" path="res://asset/audio/tense new.WAV" id="8_osyhb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2caj"]
 size = Vector2(3811, 79.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iulep"]
+size = Vector2(111, 305)
 
 [sub_resource type="Animation" id="Animation_osyhb"]
 length = 0.001
@@ -157,6 +160,33 @@ size = Vector2(185.25, 241)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osyhb"]
 size = Vector2(277, 383)
 
+[sub_resource type="Animation" id="Animation_yh283"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CharacterBody2D/CanvasLayer/Control:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_iulep"]
 resource_name = "fade in"
 tracks/0/type = "value"
@@ -211,33 +241,6 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_yh283"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../CharacterBody2D/CanvasLayer/Control:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gng6m"]
 _data = {
 &"RESET": SubResource("Animation_yh283"),
@@ -283,6 +286,10 @@ texture = ExtResource("1_e2caj")
 position = Vector2(22, 1072.75)
 shape = SubResource("RectangleShape2D_e2caj")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="background/Area2D"]
+position = Vector2(-1920, 883)
+shape = SubResource("RectangleShape2D_iulep")
+
 [node name="Sprite2D" type="Sprite2D" parent="background"]
 position = Vector2(0, 540)
 texture = ExtResource("4_ky84l")
@@ -320,10 +327,11 @@ position = Vector2(1179.625, 914)
 shape = SubResource("RectangleShape2D_h8lyb")
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 5.0
+wait_time = 7.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_h8lyb")
+stream = ExtResource("8_osyhb")
+volume_db = 14.136
 
 [node name="Area2D2" type="Area2D" parent="."]
 

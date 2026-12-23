@@ -1,0 +1,251 @@
+[gd_scene load_steps=18 format=3 uid="uid://buvh214mi0cy6"]
+
+[ext_resource type="Texture2D" uid="uid://1lvg0nehs72w" path="res://asset/image/bg 3.png" id="1_cxgx1"]
+[ext_resource type="Script" uid="uid://5jw47350d58o" path="res://asset_script/kitchen.gd" id="1_q0kik"]
+[ext_resource type="PackedScene" uid="uid://coqcucyitok11" path="res://asset_scene/riddle.tscn" id="2_ecf5v"]
+[ext_resource type="PackedScene" uid="uid://c87ha86sydunp" path="res://asset_scene/ui.tscn" id="3_b65po"]
+[ext_resource type="Texture2D" uid="uid://d0h7k1w5o6dj1" path="res://asset/image/pie.png" id="4_njajl"]
+[ext_resource type="Texture2D" uid="uid://sdmyqcsecoo4" path="res://asset/image/pie hover.png" id="5_q0kik"]
+[ext_resource type="AudioStream" uid="uid://boqyhpryr5omm" path="res://asset/audio/flick.WAV" id="7_5do7a"]
+[ext_resource type="FontFile" uid="uid://b8ykpbp2xaicr" path="res://asset/font/Ohmanly.otf" id="9_22uqa"]
+[ext_resource type="Texture2D" uid="uid://dl4ouyg52bepa" path="res://asset/image/box.png" id="9_q2xlh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_njajl"]
+size = Vector2(3833.5, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0kik"]
+size = Vector2(94, 252)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5do7a"]
+size = Vector2(272, 506.5)
+
+[sub_resource type="Animation" id="Animation_q0kik"]
+resource_name = "light"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.23333333, 0.3, 0.4, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_5do7a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fade:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CharacterBody2D/CanvasLayer/Control:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sxcu0"]
+resource_name = "fade in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fade:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterBody2D/CanvasLayer/Control:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.004157647, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_22uqa"]
+resource_name = "fade out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fade:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterBody2D/CanvasLayer/Control:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sxcu0"]
+_data = {
+&"RESET": SubResource("Animation_5do7a"),
+&"fade in": SubResource("Animation_sxcu0"),
+&"fade out": SubResource("Animation_22uqa"),
+&"light": SubResource("Animation_q0kik")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_q0kik")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 540)
+texture = ExtResource("1_cxgx1")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D"]
+position = Vector2(4, 521)
+shape = SubResource("RectangleShape2D_njajl")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D"]
+position = Vector2(-1938, 348)
+shape = SubResource("RectangleShape2D_q0kik")
+
+[node name="cake1" type="Sprite2D" parent="."]
+position = Vector2(0, 540)
+texture = ExtResource("4_njajl")
+
+[node name="cake2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 540)
+texture = ExtResource("5_q0kik")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1590, 765.75)
+shape = SubResource("RectangleShape2D_5do7a")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_ecf5v")]
+position = Vector2(-1666, 740)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D"]
+
+[node name="Control" parent="CharacterBody2D/CanvasLayer" instance=ExtResource("3_b65po")]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+limit_left = -1920
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1080
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0, 0, 0, 0.74509805)
+position = Vector2(0, 540)
+texture = ExtResource("1_cxgx1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_sxcu0")
+}
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_5do7a")
+volume_db = 14.136
+
+[node name="TextureButton" type="TextureButton" parent="."]
+visible = false
+offset_left = 184.0
+offset_top = 173.0
+offset_right = 810.0
+offset_bottom = 707.0
+texture_normal = ExtResource("9_q2xlh")
+
+[node name="fade" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, 540)
+texture = ExtResource("1_cxgx1")
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_left = 871.0
+offset_top = 492.0
+offset_right = 1117.0
+offset_bottom = 581.0
+theme_override_fonts/font = ExtResource("9_22uqa")
+theme_override_font_sizes/font_size = 70
+text = "The End"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

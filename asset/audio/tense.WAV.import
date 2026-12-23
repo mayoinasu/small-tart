@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cks86vdjqs3no"
-path="res://.godot/imported/stop.WAV-0bd87501531190969779fb1700b958a1.sample"
+uid="uid://ccueygd31sqq5"
+path="res://.godot/imported/tense.WAV-a5541c9b025aedc6a126cdabb8383c89.sample"
 
 [deps]
 
-source_file="res://asset/audio/stop.WAV"
-dest_files=["res://.godot/imported/stop.WAV-0bd87501531190969779fb1700b958a1.sample"]
+source_file="res://asset/audio/tense.WAV"
+dest_files=["res://.godot/imported/tense.WAV-a5541c9b025aedc6a126cdabb8383c89.sample"]
 
 [params]
 

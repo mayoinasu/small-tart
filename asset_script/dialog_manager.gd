@@ -42,6 +42,7 @@ func _on_textbox_finished_displaying():
 func _input(event):
 	if event.is_action_pressed("enter") and is_dialog_active:
 		if can_advance_lines:
+			text_box.play_audio()
 			current_lines_index += 1
 			
 			if current_lines_index < dialog_lines.size():
