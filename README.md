@@ -7,4 +7,12 @@ No copyright infringement is intended. All rights belong to their respective own
 
 This game created as an appreciation of the actual game, me and my friend (@eru__ere) 
 made this game based on a character backstory (Riddle Roseheart) as a fan fiction.
-This game is a visual novel with a mini games like simple platformer and 'red-light green-light'.
+This game is a visual novel with a mini games like simple platformer and 'red-light green-light' created with Godot.
+When making this game, I tried to make it as great as it can, it including the UI like pause and reset button and sound effects.
+I tried to use my previous textbox code from my earlier game, and its become error. I ask Claude about the problem I got, and it give me the direction of what should I check to knowing the error (it the dependensies, solved).
+
+This game is uploaded in Itch Io and can be played on your browser (dekstop only for now)
+Link to play my game:https://mayoinasu.itch.io/small-tart
+
+Some screenshoot of my game:
+
