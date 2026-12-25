@@ -15,4 +15,5 @@ This game is uploaded in Itch Io and can be played on your browser (dekstop only
 Link to play my game:https://mayoinasu.itch.io/small-tart
 
 Some screenshoot of my game:
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/4200f977-fb7a-4126-87fd-39bd3ca027de" />
 
